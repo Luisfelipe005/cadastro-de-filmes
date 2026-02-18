@@ -31,4 +31,20 @@ public class Cadastrocontroller {
         return cadastroservice.criaFilme(filme);
     }
 
+    @PutMapping("/{id}")
+    public Filme atualizaById(@RequestBody Filme filme,@PathVariable Long id){
+        return cadastroservice.atualizaById(filme,id);
+    }
+
+    @PatchMapping("/{id}")
+    public void marcaAssitido(@PathVariable Long id){
+       cadastroservice.marcaAssitido(id);
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteById(@PathVariable Long id){
+        cadastroservice.deleteById(id);
+    }
+
+
 }
